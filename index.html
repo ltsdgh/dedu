@@ -1771,6 +1771,12 @@
       <button class="btn btn-hint"    id="boardHintBtn"     type="button" data-i18n="board.hintBtn">💡 רמז</button>
     </div>
 
+    <!-- Replaces the actions above once the game has ended and its modal was dismissed -->
+    <div class="board-actions" id="endActions" style="display:none;">
+      <button class="btn btn-check"   type="button" style="flex:1 1 0;" onclick="sameSettings()" data-i18n="modals.loseTryAgain">↺ נסה שוב</button>
+      <button class="btn btn-restart" type="button" style="flex:1 1 0;" onclick="goSetup()"      data-i18n="modals.loseNewGame">🎮 הגדרות חדשות</button>
+    </div>
+
     <!-- Live message -->
     <div class="msg" id="msgBox" role="alert" aria-live="assertive" aria-atomic="true"></div>
 
@@ -3508,6 +3514,7 @@ function startGame(n, diff, randFn = Math.random) {
   document.getElementById('rangeBanner').innerHTML =
     STRINGS[currentLang].messages.rangeBanner(poolMax, STRINGS[currentLang].diff[diff]);
 
+  setEndActions(false);
   G = {
     n, diff, cfg,
     rowNums, colNums, board, revealed,
@@ -4277,6 +4284,7 @@ function updateStreakBadge() {
 function resumeGame(saved) {
   try { localStorage.setItem('dedu-last-settings', JSON.stringify({ n: saved.n, diff: saved.diff })); } catch {}
   const cfg = DIFF_CFG[saved.diff];
+  setEndActions(false);
   G = {
     n: saved.n, diff: saved.diff, cfg,
     rowNums: saved.rowNums, colNums: saved.colNums,
@@ -4516,6 +4524,7 @@ function checkWin() {
 
 function gameWin() {
   G.over = true;
+  setEndActions(true);
   hideKbdBar();
   clearInterval(G.timerID);
   clearGameState();
@@ -4579,6 +4588,11 @@ function gameWin() {
   ov.querySelector('.btn').focus();
 }
 
+function setEndActions(over) {
+  document.getElementById('boardActions').style.display = over ? 'none' : '';
+  document.getElementById('endActions').style.display   = over ? '' : 'none';
+}
+
 function closeWin() {
   document.getElementById('winOverlay').classList.remove('active');
 }
@@ -4589,6 +4603,7 @@ function closeLose() {
 
 function gameLose() {
   G.over = true;
+  setEndActions(true);
   hideKbdBar();
   clearInterval(G.timerID);
   clearGameState();
