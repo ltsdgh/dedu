@@ -15,10 +15,12 @@
   ],
   "license": "MIT",
   "devDependencies": {
+    "@capacitor-community/admob": "^8.4.2",
+    "@capacitor/android": "^8.6.2",
     "@capacitor/assets": "^3.0.5",
-    "@capacitor/cli": "^8.5.1",
-    "@capacitor/core": "^8.5.1",
-    "@capacitor/ios": "^8.5.1",
+    "@capacitor/cli": "^8.6.2",
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/ios": "^8.6.2",
     "@capacitor/status-bar": "^8.0.3",
     "sharp": "^0.35.1"
   }

@@ -134,6 +134,9 @@
       transition: background 0.3s, color 0.3s;
     }
 
+    /* Room for the native AdMob banner on the setup screen (set by the ads script) */
+    body.has-ad-banner { padding-bottom: calc(3rem + var(--ad-banner-h, 0px) + env(safe-area-inset-bottom, 0px)); }
+
     /* ── Skip link (WCAG 2.0 §2.4.1) ── */
     .skip-link {
       position: absolute;
@@ -5402,6 +5405,129 @@ const SUPPORTED_LANGS = ['he', 'en', 'fr', 'es', 'ar', 'ru'];
     window._resetDemo           = resetDemo;
     window._armDemoOnVisible    = armDemoOnVisible;
   });
+})();
+</script>
+
+<!-- AdMob ads (native Android/iOS app only; a silent no-op on the website) -->
+<script>
+(function deduAds() {
+  const cap = window.Capacitor;
+  if (!cap?.isNativePlatform?.()) return;            // website / PWA: no ads
+  const AdMob = cap.Plugins?.AdMob;
+  if (!AdMob) return;                                // older app build without the plugin
+
+  /* ── Configuration ───────────────────────────────────────────
+     While `testing` is true, Google's public TEST ad units are used (safe to
+     click). Before release: paste the real ad unit IDs from AdMob below and set
+     testing to false. With testing=false and an empty ID, that ad is skipped. */
+  const CFG = {
+    testing: true,
+    ids: {
+      android: { banner: '', interstitial: '' },     // ca-app-pub-XXXX/YYYY
+      ios:     { banner: '', interstitial: '' }
+    },
+    testIds: {
+      android: { banner: 'ca-app-pub-3940256099942544/6300978111',
+                 interstitial: 'ca-app-pub-3940256099942544/1033173712' },
+      ios:     { banner: 'ca-app-pub-3940256099942544/2934735716',
+                 interstitial: 'ca-app-pub-3940256099942544/4411468910' }
+    },
+    gamesBetweenInterstitials: 2,     // show one after every Nth finished game…
+    minSecondsBetweenInterstitials: 180   // …but never more often than this
+  };
+
+  const platform = cap.getPlatform();                // 'android' | 'ios'
+  const unit = (CFG.testing ? CFG.testIds : CFG.ids)[platform] || {};
+  let ready = false, bannerOn = false, interReady = false;
+  let finishedGames = 0, lastInterAt = Date.now();   // no ad right at app start
+
+  function setBannerSpace(px) {
+    document.body.style.setProperty('--ad-banner-h', (px || 0) + 'px');
+    document.body.classList.toggle('has-ad-banner', px > 0);
+  }
+
+  async function showBanner() {
+    if (!ready || bannerOn || !unit.banner) return;
+    bannerOn = true;
+    try {
+      await AdMob.showBanner({ adId: unit.banner, adSize: 'ADAPTIVE_BANNER',
+                               position: 'BOTTOM_CENTER', margin: 0, isTesting: CFG.testing });
+    } catch (e) { bannerOn = false; setBannerSpace(0); }
+  }
+  async function hideBanner() {
+    if (!bannerOn) return;
+    bannerOn = false;
+    setBannerSpace(0);
+    try { await AdMob.removeBanner(); } catch (e) {}
+  }
+  function syncBanner() {
+    document.body.classList.contains('in-game') ? hideBanner() : showBanner();
+  }
+
+  async function prepareInterstitial() {
+    if (!ready || !unit.interstitial) return;
+    interReady = false;
+    try { await AdMob.prepareInterstitial({ adId: unit.interstitial, isTesting: CFG.testing }); }
+    catch (e) { /* will retry after the next game */ }
+  }
+
+  // Called when the player leaves a finished game (play again / new settings).
+  function maybeShowInterstitial() {
+    finishedGames++;
+    if (!interReady) return;
+    if (finishedGames < CFG.gamesBetweenInterstitials) return;
+    if (Date.now() - lastInterAt < CFG.minSecondsBetweenInterstitials * 1000) return;
+    finishedGames = 0;
+    lastInterAt = Date.now();
+    interReady = false;
+    AdMob.showInterstitial().catch(() => {});
+  }
+
+  // Hook the two "leave a finished game" paths without touching game code.
+  const origSame = window.sameSettings, origSetup = window._doGoSetup;
+  window.sameSettings = function () {
+    const ended = (typeof G !== 'undefined' && !!G.over);
+    origSame.apply(this, arguments);
+    if (ended) maybeShowInterstitial();
+  };
+  window._doGoSetup = function () {
+    const ended = (typeof G !== 'undefined' && !!G.over);
+    origSetup.apply(this, arguments);
+    if (ended) maybeShowInterstitial();
+  };
+
+  async function init() {
+    try {
+      // iOS: App Tracking Transparency prompt (must precede ad requests)
+      if (platform === 'ios') {
+        const s = await AdMob.trackingAuthorizationStatus();
+        if (s.status === 'notDetermined') await AdMob.requestTrackingAuthorization();
+      }
+      await AdMob.initialize({ initializeForTesting: CFG.testing,
+                               tagForChildDirectedTreatment: false,
+                               tagForUnderAgeOfConsent: false,
+                               maxAdContentRating: 'Teen' });
+      // GDPR/UMP consent (shows a form only where required, e.g. EU/UK)
+      const info = await AdMob.requestConsentInfo({ tagForUnderAgeOfConsent: false });
+      if (info.isConsentFormAvailable && info.status === 'REQUIRED') await AdMob.showConsentForm();
+      if (info.canRequestAds === false) {
+        const again = await AdMob.requestConsentInfo({ tagForUnderAgeOfConsent: false });
+        if (!again.canRequestAds) return;
+      }
+    } catch (e) { return; }
+
+    ready = true;
+    AdMob.addListener('bannerAdSizeChanged', s => setBannerSpace(s && s.height));
+    AdMob.addListener('interstitialAdLoaded', () => { interReady = true; });
+    AdMob.addListener('interstitialAdDismissed', prepareInterstitial);
+    AdMob.addListener('interstitialAdFailedToLoad', () => { interReady = false; });
+    AdMob.addListener('interstitialAdFailedToShow', prepareInterstitial);
+
+    new MutationObserver(syncBanner).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    syncBanner();
+    prepareInterstitial();
+  }
+  init();
 })();
 </script>
 
