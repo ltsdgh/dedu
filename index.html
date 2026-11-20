@@ -1053,6 +1053,20 @@
     .hint-revealed { animation: hintReveal 1.6s ease-out forwards; }
 
     /* ── Daily Challenge button ── */
+    .btn-privacy {
+      display: none;
+      margin: .25rem auto 0;
+      padding: .35rem .6rem;
+      background: transparent;
+      border: 0;
+      color: var(--clr-muted, #6B6890);
+      font: inherit;
+      font-size: .8rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .btn-privacy.is-visible { display: block; }
+    .btn-privacy:focus-visible { outline: 3px solid var(--clr-primary, #5046E5); outline-offset: 2px; border-radius: 6px; }
     .btn-daily {
       display: block;
       width: 100%;
@@ -1738,6 +1752,7 @@
     <button class="btn btn-success" id="resumeGameBtn" style="display:none;" data-i18n="setup.resumeBtn">▶ המשך משחק קודם</button>
     <button class="btn-daily" id="dailyBtn" data-i18n="setup.dailyBtn">📅 אתגר היום</button>
     <div id="progressSummary" aria-live="polite"></div>
+    <button type="button" class="btn-privacy" id="privacyBtn" data-i18n="setup.privacyBtn">הגדרות פרטיות</button>
   </div>
 
   <!-- ══ Game Screen ══ -->
@@ -2070,6 +2085,7 @@ const STRINGS = {
       startBtn: 'התחל משחק ▶',
       resumeBtn: '▶ המשך משחק קודם',
       dailyBtn: '📅 אתגר היום',
+      privacyBtn: 'הגדרות פרטיות',
       howToPlay: '❓ איך משחקים?',
       dailyBadge: '📅 אתגר יומי',
       milestone: (n) => `🏅 הישג! צברת ${n} מטבעות — כל הכבוד!`,
@@ -2247,6 +2263,7 @@ const STRINGS = {
       startBtn: 'Start Game ▶',
       resumeBtn: '▶ Resume Previous Game',
       dailyBtn: '📅 Daily Challenge',
+      privacyBtn: 'Privacy settings',
       howToPlay: '❓ How to play?',
       dailyBadge: '📅 Daily',
       milestone: (n) => `🏅 Achievement! You've collected ${n} coins — well done!`,
@@ -2424,6 +2441,7 @@ const STRINGS = {
       startBtn: 'Commencer ▶',
       resumeBtn: '▶ Reprendre la partie',
       dailyBtn: '📅 Défi du jour',
+      privacyBtn: 'Paramètres de confidentialité',
       howToPlay: '❓ Comment jouer ?',
       dailyBadge: '📅 Quotidien',
       milestone: (n) => `🏅 Réussite ! Vous avez collecté ${n} pièces — bravo !`,
@@ -2601,6 +2619,7 @@ const STRINGS = {
       startBtn: 'Empezar ▶',
       resumeBtn: '▶ Reanudar partida',
       dailyBtn: '📅 Reto diario',
+      privacyBtn: 'Ajustes de privacidad',
       howToPlay: '❓ ¿Cómo se juega?',
       dailyBadge: '📅 Diario',
       milestone: (n) => `🏅 ¡Logro! Has reunido ${n} monedas — ¡bien hecho!`,
@@ -2778,6 +2797,7 @@ const STRINGS = {
       startBtn: 'ابدأ اللعبة ▶',
       resumeBtn: '▶ متابعة اللعبة السابقة',
       dailyBtn: '📅 تحدي اليوم',
+      privacyBtn: 'إعدادات الخصوصية',
       howToPlay: '❓ كيف نلعب؟',
       dailyBadge: '📅 يومي',
       milestone: (n) => `🏅 إنجاز! جمعت ${n} قطعة نقدية — أحسنت!`,
@@ -2955,6 +2975,7 @@ const STRINGS = {
       startBtn: 'Начать игру ▶',
       resumeBtn: '▶ Продолжить прошлую игру',
       dailyBtn: '📅 Задание дня',
+      privacyBtn: 'Настройки конфиденциальности',
       howToPlay: '❓ Как играть?',
       dailyBadge: '📅 Задание дня',
       milestone: (n) => `🏅 Достижение! Ты собрал ${n} ${ruPlural(n, 'монету', 'монеты', 'монет')} — отлично!`,
@@ -5438,7 +5459,7 @@ const SUPPORTED_LANGS = ['he', 'en', 'fr', 'es', 'ar', 'ru'];
 
   const platform = cap.getPlatform();                // 'android' | 'ios'
   const unit = (CFG.testing ? CFG.testIds : CFG.ids)[platform] || {};
-  let ready = false, bannerOn = false, interReady = false;
+  let ready = false, bannerOn = false, interReady = false, privacyRequired = false;
   let finishedGames = 0, lastInterAt = Date.now();   // no ad right at app start
 
   function setBannerSpace(px) {
@@ -5496,6 +5517,21 @@ const SUPPORTED_LANGS = ['he', 'en', 'fr', 'es', 'ar', 'ru'];
     if (ended) maybeShowInterstitial();
   };
 
+  // Google's UMP rules: where the consent form applies (EU/UK/…), people must be
+  // able to reopen it. The button stays hidden everywhere else.
+  function showPrivacyButton() {
+    const b = document.getElementById('privacyBtn');
+    if (!b) return;
+    b.classList.toggle('is-visible', privacyRequired);
+    if (b.dataset.bound) return;
+    b.dataset.bound = '1';
+    b.addEventListener('click', async () => {
+      try {
+        await AdMob.showPrivacyOptionsForm();
+      } catch (e) {}
+    });
+  }
+
   async function init() {
     try {
       // iOS: App Tracking Transparency prompt (must precede ad requests)
@@ -5508,8 +5544,11 @@ const SUPPORTED_LANGS = ['he', 'en', 'fr', 'es', 'ar', 'ru'];
                                tagForUnderAgeOfConsent: false,
                                maxAdContentRating: 'Teen' });
       // GDPR/UMP consent (shows a form only where required, e.g. EU/UK)
-      const info = await AdMob.requestConsentInfo({ tagForUnderAgeOfConsent: false });
+      let info = await AdMob.requestConsentInfo({ tagForUnderAgeOfConsent: false });
       if (info.isConsentFormAvailable && info.status === 'REQUIRED') await AdMob.showConsentForm();
+      try { info = await AdMob.requestConsentInfo({ tagForUnderAgeOfConsent: false }); } catch (e) {}
+      privacyRequired = info.privacyOptionsRequirementStatus === 'REQUIRED';
+      showPrivacyButton();
       if (info.canRequestAds === false) {
         const again = await AdMob.requestConsentInfo({ tagForUnderAgeOfConsent: false });
         if (!again.canRequestAds) return;
