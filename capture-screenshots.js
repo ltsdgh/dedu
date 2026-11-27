@@ -7,8 +7,8 @@ const path = require('path');
 
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const URL = 'https://de-du.netlify.app/';
-const LANGS = ['he', 'en', 'fr', 'es', 'ar'];
-const OUT = path.join(__dirname, 'store-screenshots');
+const LANGS = (process.env.LANGS || 'he,en,fr,es,ar').split(',');
+const OUT = path.join(__dirname, process.env.OUT_DIR || 'store-screenshots');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 (async () => {
@@ -18,8 +18,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     args: ['--no-sandbox', '--hide-scrollbars', '--force-color-profile=srgb'],
   });
   const page = await browser.newPage();
-  // 412x820 @2x => 824x1640 px, ratio 1.99 (within Google Play's 2:1 max)
-  await page.setViewport({ width: 412, height: 820, deviceScaleFactor: 2 });
+  // 360x640 @3x => 1080x1920 px, exactly 9:16 (Google Play requirement)
+  await page.setViewport({ width: 360, height: 640, deviceScaleFactor: 3 });
 
   for (const lang of LANGS) {
     const dir = path.join(OUT, lang);

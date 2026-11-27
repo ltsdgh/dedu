@@ -8,7 +8,7 @@ const path = require('path');
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const URL = process.env.DEDU_URL || 'https://de-du.netlify.app/';
 const LANGS = ['he', 'en'];
-const OUT = path.join(__dirname, 'store-screenshots-ios');
+const OUT = path.join(__dirname, (process.env.OUTDIR||'store-screenshots-ios'));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 (async () => {
@@ -19,7 +19,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   });
   const page = await browser.newPage();
   // 412x820 @2x => 1290x2796 px (iPhone 6.7in App Store size)
-  await page.setViewport({ width: 430, height: 932, deviceScaleFactor: 3 });
+  await page.setViewport({ width: +(process.env.VW||430), height: +(process.env.VH||932), deviceScaleFactor: 3 });
 
   for (const lang of LANGS) {
     const dir = path.join(OUT, lang);
