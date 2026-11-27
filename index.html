@@ -5438,13 +5438,15 @@ const SUPPORTED_LANGS = ['he', 'en', 'fr', 'es', 'ar', 'ru'];
   if (!AdMob) return;                                // older app build without the plugin
 
   /* ── Configuration ───────────────────────────────────────────
-     While `testing` is true, Google's public TEST ad units are used (safe to
-     click). Before release: paste the real ad unit IDs from AdMob below and set
-     testing to false. With testing=false and an empty ID, that ad is skipped. */
+     Per platform: while `testing` is true, Google's public TEST ad units are
+     used (safe to click). When false, the real IDs below are used; an empty ID
+     means that ad is skipped. The native App ID (AndroidManifest / Info.plist)
+     must be the real one too before a platform's testing is turned off. */
   const CFG = {
-    testing: true,
+    testing: { android: false, ios: true },
     ids: {
-      android: { banner: '', interstitial: '' },     // ca-app-pub-XXXX/YYYY
+      android: { banner: '',
+                 interstitial: 'ca-app-pub-6179257358111195/7268615229' },
       ios:     { banner: '', interstitial: '' }
     },
     testIds: {
@@ -5458,7 +5460,8 @@ const SUPPORTED_LANGS = ['he', 'en', 'fr', 'es', 'ar', 'ru'];
   };
 
   const platform = cap.getPlatform();                // 'android' | 'ios'
-  const unit = (CFG.testing ? CFG.testIds : CFG.ids)[platform] || {};
+  const testing = CFG.testing[platform] !== false;
+  const unit = (testing ? CFG.testIds : CFG.ids)[platform] || {};
   let ready = false, bannerOn = false, interReady = false, privacyRequired = false;
   let finishedGames = 0, lastInterAt = Date.now();   // no ad right at app start
 
@@ -5472,7 +5475,7 @@ const SUPPORTED_LANGS = ['he', 'en', 'fr', 'es', 'ar', 'ru'];
     bannerOn = true;
     try {
       await AdMob.showBanner({ adId: unit.banner, adSize: 'ADAPTIVE_BANNER',
-                               position: 'BOTTOM_CENTER', margin: 0, isTesting: CFG.testing });
+                               position: 'BOTTOM_CENTER', margin: 0, isTesting: testing });
     } catch (e) { bannerOn = false; setBannerSpace(0); }
   }
   async function hideBanner() {
@@ -5488,7 +5491,7 @@ const SUPPORTED_LANGS = ['he', 'en', 'fr', 'es', 'ar', 'ru'];
   async function prepareInterstitial() {
     if (!ready || !unit.interstitial) return;
     interReady = false;
-    try { await AdMob.prepareInterstitial({ adId: unit.interstitial, isTesting: CFG.testing }); }
+    try { await AdMob.prepareInterstitial({ adId: unit.interstitial, isTesting: testing }); }
     catch (e) { /* will retry after the next game */ }
   }
 
@@ -5539,7 +5542,7 @@ const SUPPORTED_LANGS = ['he', 'en', 'fr', 'es', 'ar', 'ru'];
         const s = await AdMob.trackingAuthorizationStatus();
         if (s.status === 'notDetermined') await AdMob.requestTrackingAuthorization();
       }
-      await AdMob.initialize({ initializeForTesting: CFG.testing,
+      await AdMob.initialize({ initializeForTesting: testing,
                                tagForChildDirectedTreatment: false,
                                tagForUnderAgeOfConsent: false,
                                maxAdContentRating: 'Teen' });
