@@ -513,14 +513,14 @@
 
     /* Range banner above board */
     .range-banner {
-      font-size: .82rem;
+      font-size: .9rem;
       font-weight: 500;
       color: var(--clr-muted);
       background: none;
       border: none;
       border-radius: 0;
       padding: 0;
-      margin-bottom: .75rem;
+      margin: .25rem 0 .1rem;
       text-align: center;
       letter-spacing: .01em;
       display: inline-flex;
@@ -1766,6 +1766,9 @@
       <button class="game-corner-btn game-corner-btn--primary" id="restartBtn" aria-label="חזרה למסך הבית"   data-i18n-aria="board.homeAria" title="חזרה למסך הבית"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/></svg></button>
     </div>
 
+    <!-- Range banner (level + multiplier range), shown above the board -->
+    <div class="range-banner" id="rangeBanner" aria-live="polite"></div>
+
     <!-- Board -->
     <div class="board-scroll">
       <div class="board-wrap pause-wrap">
@@ -1831,9 +1834,6 @@
       <div class="progress-bar-fill" id="progressBarFill"
            role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
     </div>
-
-    <!-- Range banner -->
-    <div class="range-banner" id="rangeBanner" aria-live="polite"></div>
 
     <!-- Keyboard accessory toolbar (shown atop the keyboard while a header cell is focused) -->
     <div class="kbd-bar" id="kbdBar" role="toolbar" aria-label="כלי הקלדה" data-i18n-aria="board.kbdBarAriaLabel" hidden>
