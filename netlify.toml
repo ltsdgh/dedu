@@ -2,7 +2,7 @@
 # Only the website files are copied to dist/, so repo-only files
 # (ios/, store-listings.md, scripts, configs) are never published.
 [build]
-  command = "rm -rf dist && mkdir dist && cp index.html privacy.html sw.js manifest.json *.png *.jpeg *.svg dist/"
+  command = "rm -rf dist && mkdir dist && cp index.html privacy.html terms.html sw.js manifest.json *.png *.jpeg *.svg dist/"
   publish = "dist"
 
 [[headers]]
