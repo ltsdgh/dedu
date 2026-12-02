@@ -66,9 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<!-- AdMob app ID. This is Google's public TEST id; replace with the real iOS App ID from AdMob. -->
+	<!-- AdMob app ID (iOS app "DeDu"). -->
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>ca-app-pub-6179257358111195~7626318814</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>This identifier is used to show you more relevant ads. You can decline and still use the app.</string>
 	<key>SKAdNetworkItems</key>

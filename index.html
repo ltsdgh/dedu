@@ -5443,11 +5443,12 @@ const SUPPORTED_LANGS = ['he', 'en', 'fr', 'es', 'ar', 'ru'];
      means that ad is skipped. The native App ID (AndroidManifest / Info.plist)
      must be the real one too before a platform's testing is turned off. */
   const CFG = {
-    testing: { android: false, ios: true },
+    testing: { android: false, ios: false },
     ids: {
       android: { banner: 'ca-app-pub-6179257358111195/2399431927',
                  interstitial: 'ca-app-pub-6179257358111195/7268615229' },
-      ios:     { banner: '', interstitial: '' }
+      ios:     { banner: 'ca-app-pub-6179257358111195/5930093761',
+                 interstitial: 'ca-app-pub-6179257358111195/2896736315' }
     },
     testIds: {
       android: { banner: 'ca-app-pub-3940256099942544/6300978111',
