@@ -1800,7 +1800,7 @@
     <!-- Replaces the actions above once the game has ended and its modal was dismissed -->
     <div class="board-actions" id="endActions" style="display:none;">
       <button class="btn btn-check"   type="button" id="endTryAgainBtn" style="flex:1 1 0;" onclick="sameSettings()" data-i18n="modals.loseTryAgain">↺ נסה שוב</button>
-      <button class="btn btn-restart" type="button" style="flex:1 1 0;" onclick="goSetup()"      data-i18n="modals.loseNewGame">🎮 משחק חדש</button>
+      <button class="btn btn-restart" type="button" style="flex:1 1 0;" onclick="goSetup()"      data-i18n="modals.loseNewGame">משחק חדש</button>
     </div>
 
     <!-- Live message -->
@@ -1877,7 +1877,7 @@
     <p id="winStarLine" style="font-size:.85rem;font-weight:600;margin:-.8rem 0 .8rem;color:var(--clr-muted);"></p>
     <!-- Share temporarily disabled -->
     <button class="btn btn-check"   id="shareBtn" onclick="shareResult()" data-i18n="win.shareBtn" style="display:none;">📤 שתף תוצאה</button>
-    <button class="btn btn-check"   onclick="goSetup()"      data-i18n="modals.winNewGame">🎮 משחק חדש</button>
+    <button class="btn btn-check"   onclick="goSetup()"      data-i18n="modals.winNewGame">משחק חדש</button>
   </div>
 </div>
 
@@ -1891,7 +1891,7 @@
     <p id="loseBody" data-i18n="modals.loseBody">הגעת למקסימום הטעויות.</p>
     <button class="btn btn-success" id="showSolutionBtn" data-i18n="modals.loseShow">👁️ הצג פתרון בלוח</button>
     <button class="btn btn-check"   onclick="sameSettings()" data-i18n="modals.loseTryAgain">↺ נסה שוב</button>
-    <button class="btn btn-restart" onclick="goSetup()"      data-i18n="modals.loseNewGame">🎮 משחק חדש</button>
+    <button class="btn btn-restart" onclick="goSetup()"      data-i18n="modals.loseNewGame">משחק חדש</button>
   </div>
 </div>
 
@@ -2182,12 +2182,12 @@ const STRINGS = {
       winTitle: '🎉 כל הכבוד!',
       winStarsAriaLabel: 'דירוג כוכבים',
       winBody: 'פתרת את הלוח בהצלחה!',
-      winNewGame: '🎮 משחק חדש',
+      winNewGame: 'משחק חדש',
       loseTitle: '😕 נגמרו הניסיונות',
       loseBody: 'הגעת למקסימום הטעויות.',
       loseShow: '👁️ הצג פתרון בלוח',
       loseTryAgain: '↺ נסה שוב',
-      loseNewGame: '🎮 משחק חדש',
+      loseNewGame: 'משחק חדש',
     },
     win: {
       starsLabel: (n) => `${n} כוכבים מתוך 3`,
@@ -2359,12 +2359,12 @@ const STRINGS = {
       winTitle: '🎉 Well done!',
       winStarsAriaLabel: 'Star rating',
       winBody: 'You solved the board successfully!',
-      winNewGame: '🎮 New game',
+      winNewGame: 'New game',
       loseTitle: '😕 Out of attempts',
       loseBody: 'You reached the maximum number of mistakes.',
       loseShow: '👁️ Show solution on board',
       loseTryAgain: '↺ Try again',
-      loseNewGame: '🎮 New game',
+      loseNewGame: 'New game',
     },
     win: {
       starsLabel: (n) => `${n} stars out of 3`,
@@ -2536,12 +2536,12 @@ const STRINGS = {
       winTitle: '🎉 Bravo !',
       winStarsAriaLabel: 'Notation par étoiles',
       winBody: 'Vous avez résolu la grille avec succès !',
-      winNewGame: '🎮 Nouvelle partie',
+      winNewGame: 'Nouvelle partie',
       loseTitle: '😕 Plus d\'essais',
       loseBody: 'Vous avez atteint le nombre maximal d\'erreurs.',
       loseShow: '👁️ Afficher la solution',
       loseTryAgain: '↺ Réessayer',
-      loseNewGame: '🎮 Nouvelle partie',
+      loseNewGame: 'Nouvelle partie',
     },
     win: {
       starsLabel: (n) => `${n} étoiles sur 3`,
@@ -2713,12 +2713,12 @@ const STRINGS = {
       winTitle: '🎉 ¡Bien hecho!',
       winStarsAriaLabel: 'Valoración por estrellas',
       winBody: '¡Has resuelto el tablero con éxito!',
-      winNewGame: '🎮 Nueva partida',
+      winNewGame: 'Nueva partida',
       loseTitle: '😕 Sin intentos',
       loseBody: 'Has alcanzado el número máximo de errores.',
       loseShow: '👁️ Mostrar solución en el tablero',
       loseTryAgain: '↺ Intentar de nuevo',
-      loseNewGame: '🎮 Nueva partida',
+      loseNewGame: 'Nueva partida',
     },
     win: {
       starsLabel: (n) => `${n} estrellas de 3`,
@@ -2890,12 +2890,12 @@ const STRINGS = {
       winTitle: '🎉 أحسنت!',
       winStarsAriaLabel: 'تقييم النجوم',
       winBody: 'لقد حللت اللوح بنجاح!',
-      winNewGame: '🎮 لعبة جديدة',
+      winNewGame: 'لعبة جديدة',
       loseTitle: '😕 نفدت المحاولات',
       loseBody: 'وصلت إلى الحد الأقصى من الأخطاء.',
       loseShow: '👁️ أظهر الحل على اللوح',
       loseTryAgain: '↺ حاول مجدداً',
-      loseNewGame: '🎮 لعبة جديدة',
+      loseNewGame: 'لعبة جديدة',
     },
     win: {
       starsLabel: (n) => `${n} نجوم من 3`,
@@ -3067,12 +3067,12 @@ const STRINGS = {
       winTitle: '🎉 Молодец!',
       winStarsAriaLabel: 'Оценка звёздами',
       winBody: 'Ты успешно решил поле!',
-      winNewGame: '🎮 Новая игра',
+      winNewGame: 'Новая игра',
       loseTitle: '😕 Попытки закончились',
       loseBody: 'Ты достиг максимального числа ошибок.',
       loseShow: '👁️ Показать решение',
       loseTryAgain: '↺ Попробовать снова',
-      loseNewGame: '🎮 Новая игра',
+      loseNewGame: 'Новая игра',
     },
     win: {
       starsLabel: (n) => `${n} из 3 звёзд`,
