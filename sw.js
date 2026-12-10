@@ -1,5 +1,5 @@
 /* de-du Service Worker — network-first, offline support */
-const CACHE = 'dedu-v62';
+const CACHE = 'dedu-v63';
 const ASSETS = [
   './index.html',
   './manifest.json',
@@ -9,7 +9,7 @@ const ASSETS = [
   './apple-touch-icon.png',
   './dedu_white.jpeg'
 ];
-const FONTS = 'https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap';
 
 self.addEventListener('install', e => {
   // The fonts are optional: if they can't be fetched, the update must still

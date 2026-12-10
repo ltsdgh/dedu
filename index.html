@@ -17,7 +17,7 @@
   </script>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self';" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <title>de-du | דדו — גלו את המכפילים</title>
 
   <!-- Favicon -->
@@ -39,7 +39,7 @@
     /* ── Design Tokens — Bold Light Theme (default) ── */
     :root {
       --font-ui:      'Assistant', 'Segoe UI', Arial, sans-serif;
-      --font-num:     'Space Mono', 'Courier New', monospace;
+      --font-num:     'Assistant', 'Segoe UI', Arial, sans-serif;
       --font-display: 'Syne', 'Assistant', 'Segoe UI', Arial, sans-serif;
 
       --clr-primary:        #5046E5;
@@ -299,7 +299,7 @@
       body.in-game.kbd-open { padding-top: calc(4px + env(safe-area-inset-top, 0px)); }
       body.kbd-open .game-corner,
       body.kbd-open .corner-controls,
-      body.kbd-open #gameScreen > :not(.board-scroll):not(.kbd-bar) { display: none !important; }
+      body.kbd-open #gameScreen > :not(.board-scroll):not(.kbd-bar):not(.range-banner) { display: none !important; }
       /* Scroll room so revealActiveInput() can lift bottom cells above the keyboard. */
       body.kbd-open #gameScreen.active { padding-bottom: 60vh; }
     }
@@ -594,6 +594,7 @@
 
     /* Header inputs — the goal: enter the secret multipliers */
     .hdr-input {
+      font-variant-numeric: tabular-nums;
       display: block;
       width: 62px;
       height: 62px;
@@ -661,6 +662,7 @@
 
     /* Product cells — shown (read-only) */
     .cell-product {
+      font-variant-numeric: tabular-nums;
       width: 62px;
       height: 62px;
       border-radius: var(--radius-cell);
@@ -837,12 +839,14 @@
       inset: 0;
       background: rgba(5,5,20,.65);
       z-index: 200;
-      align-items: center;
       justify-content: center;
+      overflow-y: auto;
       padding: 1rem;
       backdrop-filter: blur(4px);
     }
     .overlay.active { display: flex; }
+    /* Auto margins centre the dialog, and still let a tall one scroll on small phones. */
+    .overlay > * { margin: auto; }
     .modal {
       background: var(--clr-surface);
       border-radius: 24px;
@@ -1394,6 +1398,7 @@
 
     /* V1 – Header inputs: clearly "answer cells" */
     .hdr-input {
+      font-variant-numeric: tabular-nums;
       border: 3px dashed var(--clr-primary);
       background: rgba(80,70,229,.13);
     }
@@ -1794,8 +1799,8 @@
 
     <!-- Replaces the actions above once the game has ended and its modal was dismissed -->
     <div class="board-actions" id="endActions" style="display:none;">
-      <button class="btn btn-check"   type="button" style="flex:1 1 0;" onclick="sameSettings()" data-i18n="modals.loseTryAgain">↺ נסה שוב</button>
-      <button class="btn btn-restart" type="button" style="flex:1 1 0;" onclick="goSetup()"      data-i18n="modals.loseNewGame">🎮 הגדרות חדשות</button>
+      <button class="btn btn-check"   type="button" style="flex:1 1 0;" onclick="sameSettings()" data-i18n="modals.loseTryAgain">🎮 משחק חדש</button>
+      <button class="btn btn-restart" type="button" style="flex:1 1 0;" onclick="goSetup()"      data-i18n="modals.loseNewGame">⚙️ הגדרות חדשות</button>
     </div>
 
     <!-- Live message -->
@@ -1872,8 +1877,8 @@
     <p id="winStarLine" style="font-size:.85rem;font-weight:600;margin:-.8rem 0 .8rem;color:var(--clr-muted);"></p>
     <!-- Share temporarily disabled -->
     <button class="btn btn-check"   id="shareBtn" onclick="shareResult()" data-i18n="win.shareBtn" style="display:none;">📤 שתף תוצאה</button>
-    <button class="btn btn-restart" onclick="sameSettings()" data-i18n="modals.winPlayAgain">↺ שחק שוב – אותן הגדרות</button>
-    <button class="btn btn-restart" onclick="goSetup()"      data-i18n="modals.winNewGame">🎮 הגדרות חדשות</button>
+    <button class="btn btn-check"   onclick="sameSettings()" data-i18n="modals.winPlayAgain">🎮 משחק חדש</button>
+    <button class="btn btn-restart" onclick="goSetup()"      data-i18n="modals.winNewGame">⚙️ הגדרות חדשות</button>
   </div>
 </div>
 
@@ -1886,8 +1891,8 @@
     <h2 id="loseTitle" data-i18n="modals.loseTitle">😕 נגמרו הניסיונות</h2>
     <p id="loseBody" data-i18n="modals.loseBody">הגעת למקסימום הטעויות.</p>
     <button class="btn btn-success" id="showSolutionBtn" data-i18n="modals.loseShow">👁️ הצג פתרון בלוח</button>
-    <button class="btn btn-check"   onclick="sameSettings()" data-i18n="modals.loseTryAgain">↺ נסה שוב</button>
-    <button class="btn btn-restart" onclick="goSetup()"      data-i18n="modals.loseNewGame">🎮 הגדרות חדשות</button>
+    <button class="btn btn-check"   onclick="sameSettings()" data-i18n="modals.loseTryAgain">🎮 משחק חדש</button>
+    <button class="btn btn-restart" onclick="goSetup()"      data-i18n="modals.loseNewGame">⚙️ הגדרות חדשות</button>
   </div>
 </div>
 
@@ -2178,13 +2183,13 @@ const STRINGS = {
       winTitle: '🎉 כל הכבוד!',
       winStarsAriaLabel: 'דירוג כוכבים',
       winBody: 'פתרת את הלוח בהצלחה!',
-      winPlayAgain: '↺ שחק שוב – אותן הגדרות',
-      winNewGame: '🎮 הגדרות חדשות',
+      winPlayAgain: '🎮 משחק חדש',
+      winNewGame: '⚙️ הגדרות חדשות',
       loseTitle: '😕 נגמרו הניסיונות',
       loseBody: 'הגעת למקסימום הטעויות.',
       loseShow: '👁️ הצג פתרון בלוח',
-      loseTryAgain: '↺ נסה שוב',
-      loseNewGame: '🎮 הגדרות חדשות',
+      loseTryAgain: '🎮 משחק חדש',
+      loseNewGame: '⚙️ הגדרות חדשות',
     },
     win: {
       starsLabel: (n) => `${n} כוכבים מתוך 3`,
@@ -2356,13 +2361,13 @@ const STRINGS = {
       winTitle: '🎉 Well done!',
       winStarsAriaLabel: 'Star rating',
       winBody: 'You solved the board successfully!',
-      winPlayAgain: '↺ Play again – same settings',
-      winNewGame: '🎮 New settings',
+      winPlayAgain: '🎮 New game',
+      winNewGame: '⚙️ New settings',
       loseTitle: '😕 Out of attempts',
       loseBody: 'You reached the maximum number of mistakes.',
       loseShow: '👁️ Show solution on board',
-      loseTryAgain: '↺ Try again',
-      loseNewGame: '🎮 New settings',
+      loseTryAgain: '🎮 New game',
+      loseNewGame: '⚙️ New settings',
     },
     win: {
       starsLabel: (n) => `${n} stars out of 3`,
@@ -2534,13 +2539,13 @@ const STRINGS = {
       winTitle: '🎉 Bravo !',
       winStarsAriaLabel: 'Notation par étoiles',
       winBody: 'Vous avez résolu la grille avec succès !',
-      winPlayAgain: '↺ Rejouer – mêmes paramètres',
-      winNewGame: '🎮 Nouveaux paramètres',
+      winPlayAgain: '🎮 Nouvelle partie',
+      winNewGame: '⚙️ Nouveaux paramètres',
       loseTitle: '😕 Plus d\'essais',
       loseBody: 'Vous avez atteint le nombre maximal d\'erreurs.',
       loseShow: '👁️ Afficher la solution',
-      loseTryAgain: '↺ Réessayer',
-      loseNewGame: '🎮 Nouveaux paramètres',
+      loseTryAgain: '🎮 Nouvelle partie',
+      loseNewGame: '⚙️ Nouveaux paramètres',
     },
     win: {
       starsLabel: (n) => `${n} étoiles sur 3`,
@@ -2712,13 +2717,13 @@ const STRINGS = {
       winTitle: '🎉 ¡Bien hecho!',
       winStarsAriaLabel: 'Valoración por estrellas',
       winBody: '¡Has resuelto el tablero con éxito!',
-      winPlayAgain: '↺ Jugar de nuevo – mismos ajustes',
-      winNewGame: '🎮 Nuevos ajustes',
+      winPlayAgain: '🎮 Nueva partida',
+      winNewGame: '⚙️ Nuevos ajustes',
       loseTitle: '😕 Sin intentos',
       loseBody: 'Has alcanzado el número máximo de errores.',
       loseShow: '👁️ Mostrar solución en el tablero',
-      loseTryAgain: '↺ Intentar de nuevo',
-      loseNewGame: '🎮 Nuevos ajustes',
+      loseTryAgain: '🎮 Nueva partida',
+      loseNewGame: '⚙️ Nuevos ajustes',
     },
     win: {
       starsLabel: (n) => `${n} estrellas de 3`,
@@ -2890,13 +2895,13 @@ const STRINGS = {
       winTitle: '🎉 أحسنت!',
       winStarsAriaLabel: 'تقييم النجوم',
       winBody: 'لقد حللت اللوح بنجاح!',
-      winPlayAgain: '↺ العب مجدداً – الإعدادات نفسها',
-      winNewGame: '🎮 إعدادات جديدة',
+      winPlayAgain: '🎮 لعبة جديدة',
+      winNewGame: '⚙️ إعدادات جديدة',
       loseTitle: '😕 نفدت المحاولات',
       loseBody: 'وصلت إلى الحد الأقصى من الأخطاء.',
       loseShow: '👁️ أظهر الحل على اللوح',
-      loseTryAgain: '↺ حاول مجدداً',
-      loseNewGame: '🎮 إعدادات جديدة',
+      loseTryAgain: '🎮 لعبة جديدة',
+      loseNewGame: '⚙️ إعدادات جديدة',
     },
     win: {
       starsLabel: (n) => `${n} نجوم من 3`,
@@ -3068,13 +3073,13 @@ const STRINGS = {
       winTitle: '🎉 Молодец!',
       winStarsAriaLabel: 'Оценка звёздами',
       winBody: 'Ты успешно решил поле!',
-      winPlayAgain: '↺ Ещё раз – те же настройки',
-      winNewGame: '🎮 Новые настройки',
+      winPlayAgain: '🎮 Новая игра',
+      winNewGame: '⚙️ Новые настройки',
       loseTitle: '😕 Попытки закончились',
       loseBody: 'Ты достиг максимального числа ошибок.',
       loseShow: '👁️ Показать решение',
-      loseTryAgain: '↺ Попробовать снова',
-      loseNewGame: '🎮 Новые настройки',
+      loseTryAgain: '🎮 Новая игра',
+      loseNewGame: '⚙️ Новые настройки',
     },
     win: {
       starsLabel: (n) => `${n} из 3 звёзд`,
