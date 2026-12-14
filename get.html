@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>de-du</title>
+<script>
+  // Smart link used in share messages: Android goes to Google Play, everything
+  // else plays in the browser. Add the App Store URL for iPhone once approved.
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.limapps.dedu';
+  location.replace(/Android/i.test(navigator.userAgent) ? PLAY : '/');
+</script>
+</head>
+<body>
+<noscript><a href="/">de-du</a></noscript>
+</body>
+</html>

@@ -1,5 +1,5 @@
 /* de-du Service Worker — network-first, offline support */
-const CACHE = 'dedu-v64';
+const CACHE = 'dedu-v65';
 const ASSETS = [
   './index.html',
   './manifest.json',
