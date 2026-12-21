@@ -5463,6 +5463,8 @@ const SUPPORTED_LANGS = ['he', 'en', 'fr', 'es', 'ar', 'ru'];
   const testing = CFG.testing[platform] !== false;
   const unit = (testing ? CFG.testIds : CFG.ids)[platform] || {};
   let ready = false, bannerOn = false, interReady = false, privacyRequired = false;
+  // iOS without tracking permission: request only non-personalized ads
+  let npa = platform === 'ios';
   let finishedGames = 0, lastInterAt = Date.now();   // no ad right at app start
 
   function setBannerSpace(px) {
@@ -5475,7 +5477,7 @@ const SUPPORTED_LANGS = ['he', 'en', 'fr', 'es', 'ar', 'ru'];
     bannerOn = true;
     try {
       await AdMob.showBanner({ adId: unit.banner, adSize: 'ADAPTIVE_BANNER',
-                               position: 'BOTTOM_CENTER', margin: 0, isTesting: testing });
+                               position: 'BOTTOM_CENTER', margin: 0, isTesting: testing, npa });
     } catch (e) { bannerOn = false; setBannerSpace(0); }
   }
   async function hideBanner() {
@@ -5491,7 +5493,7 @@ const SUPPORTED_LANGS = ['he', 'en', 'fr', 'es', 'ar', 'ru'];
   async function prepareInterstitial() {
     if (!ready || !unit.interstitial) return;
     interReady = false;
-    try { await AdMob.prepareInterstitial({ adId: unit.interstitial, isTesting: testing }); }
+    try { await AdMob.prepareInterstitial({ adId: unit.interstitial, isTesting: testing, npa }); }
     catch (e) { /* will retry after the next game */ }
   }
 
@@ -5541,6 +5543,7 @@ const SUPPORTED_LANGS = ['he', 'en', 'fr', 'es', 'ar', 'ru'];
       if (platform === 'ios') {
         const s = await AdMob.trackingAuthorizationStatus();
         if (s.status === 'notDetermined') await AdMob.requestTrackingAuthorization();
+        npa = (await AdMob.trackingAuthorizationStatus()).status !== 'authorized';
       }
       await AdMob.initialize({ initializeForTesting: testing,
                                tagForChildDirectedTreatment: false,
