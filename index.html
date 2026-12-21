@@ -5551,9 +5551,12 @@ const SUPPORTED_LANGS = ['he', 'en', 'fr', 'es', 'ar', 'ru'];
                                maxAdContentRating: 'Teen' });
       // GDPR/UMP consent (shows a form only where required, e.g. EU/UK)
       let info = await AdMob.requestConsentInfo({ tagForUnderAgeOfConsent: false });
-      if (info.isConsentFormAvailable && info.status === 'REQUIRED') await AdMob.showConsentForm();
+      // iOS: after "Ask App Not to Track", don't ask again with the consent form
+      if (!npa && info.isConsentFormAvailable && info.status === 'REQUIRED') await AdMob.showConsentForm();
       try { info = await AdMob.requestConsentInfo({ tagForUnderAgeOfConsent: false }); } catch (e) {}
-      privacyRequired = info.privacyOptionsRequirementStatus === 'REQUIRED';
+      // (no reopen button for someone who was never shown the form)
+      privacyRequired = info.privacyOptionsRequirementStatus === 'REQUIRED' &&
+                        !(npa && info.status === 'REQUIRED');
       showPrivacyButton();
       if (info.canRequestAds === false) {
         const again = await AdMob.requestConsentInfo({ tagForUnderAgeOfConsent: false });
