@@ -1688,6 +1688,20 @@
       #dailyBtn { padding-block: .5rem; }
     }
 
+    /* Bolder tagline */
+    .site-header p { font-size: 1.2rem; font-weight: 800; opacity: 1; }
+
+    /* The selected board size keeps its number centred: the tick sits in the corner */
+    .option-btn[data-type="size"] { position: relative; }
+    .option-btn[data-type="size"][aria-pressed="true"]::before {
+      position: absolute;
+      top: 2px;
+      inset-inline-start: 6px;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
     /* D3 – Hidden cell hover feedback */
     .cell-product.hidden-clue { transition: filter .15s, transform .15s; }
     @media (hover: hover) {
