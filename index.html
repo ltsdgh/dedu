@@ -119,6 +119,9 @@
       --shadow-modal: 0 24px 80px rgba(0,0,0,.5);
     }
 
+    /* Larger text on every screen: all rem-based type scales from here */
+    html { font-size: 118.75%; }
+
     /* ── Reset & Base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -599,7 +602,7 @@
       width: 62px;
       height: 62px;
       text-align: center;
-      font-size: 1.1rem;
+      font-size: 45.6px;
       font-weight: 700;
       border: 2.5px dashed var(--clr-primary);
       border-radius: var(--radius-cell);
@@ -667,7 +670,7 @@
       height: 62px;
       border-radius: var(--radius-cell);
       text-align: center;
-      font-size: 1.15rem;
+      font-size: 45.6px;
       font-weight: 700;
       vertical-align: middle;
       font-family: var(--font-num);
@@ -935,7 +938,7 @@
 
     /* ── Responsive ── */
     @media (max-width: 480px) {
-      .hdr-input, .cell-product { width: 48px; height: 48px; font-size: .9rem; border-radius: .9rem; }
+      .hdr-input, .cell-product { width: 48px; height: 48px; font-size: 36px; border-radius: .9rem; }
       .board { border-spacing: 5px; }
       .card { padding: 1.25rem 1.1rem; }
       .board-wrap { padding: .45rem; border-radius: 1.2rem; }
@@ -943,7 +946,7 @@
       .progress-bar-wrap { margin-bottom: .3rem; }
     }
     @media (max-width: 400px) {
-      .hdr-input, .cell-product { width: 42px; height: 42px; font-size: .82rem; border-radius: .8rem; }
+      .hdr-input, .cell-product { width: 42px; height: 42px; font-size: 31.2px; border-radius: .8rem; }
       .board { border-spacing: 4px; }
       .board-wrap { padding: .35rem; }
     }
@@ -953,7 +956,7 @@
       .board-6 .cell-product {
         width: 44px;
         height: 44px;
-        font-size: .85rem;
+        font-size: 32.8px;
         border-radius: .85rem;
       }
       .board-6 { border-spacing: 4px; }
@@ -963,7 +966,7 @@
       .board-6 .cell-product {
         width: 38px;
         height: 38px;
-        font-size: .78rem;
+        font-size: 28px;
         border-radius: .7rem;
       }
       .board-6 { border-spacing: 3px; }
@@ -974,7 +977,7 @@
       .board-7 .cell-product {
         width: 42px;
         height: 42px;
-        font-size: .82rem;
+        font-size: 31.2px;
         border-radius: .8rem;
       }
       .board-7 { border-spacing: 4px; }
@@ -984,7 +987,7 @@
       .board-7 .cell-product {
         width: 34px;
         height: 34px;
-        font-size: .72rem;
+        font-size: 25.3px;
         border-radius: .6rem;
       }
       .board-7 { border-spacing: 3px; }
@@ -995,7 +998,7 @@
       .board-9 .cell-product {
         width: 34px;
         height: 34px;
-        font-size: .72rem;
+        font-size: 25.3px;
         border-radius: .6rem;
       }
       .board-9 { border-spacing: 3px; }
@@ -1005,7 +1008,7 @@
       .board-9 .cell-product {
         width: 28px;
         height: 28px;
-        font-size: .62rem;
+        font-size: 20.8px;
         border-radius: .5rem;
       }
     }
@@ -1239,9 +1242,9 @@
     .rule-illo.illo-product svg { max-width: 150px; }
     .rule-illo.illo-factors svg { max-width: 232px; }
     .rule-illo.illo-range   svg { max-width: 150px; }
-    .illo-head-rect { fill: var(--clr-primary-lt); stroke: rgba(80,70,229,.5); stroke-width: 2; stroke-dasharray: 4 3; }
-    .illo-head-txt  { fill: #3B31D4; }
-    .illo-mult-rect { fill: #2563EB; stroke: #2563EB; stroke-width: 2; }
+    .illo-head-rect { fill: #3b309e; }
+    .illo-head-txt  { fill: #fff; }
+    .illo-mult-rect { fill: #3b309e; stroke: #3b309e; stroke-width: 2; }
     .illo-mult-txt  { fill: #fff; }
     .illo-prod-rect { fill: #fff; stroke: rgba(59,49,212,.2); stroke-width: 1.5; }
     .illo-prod-txt  { fill: #12111E; }
@@ -1254,9 +1257,9 @@
     .illo-chip-txt  { fill: #3B31D4; font: 700 13px var(--font-num); }
     .illo-badge-rect{ fill: var(--clr-primary); }
     .illo-badge-txt { fill: #fff; font: 700 14px var(--font-num); letter-spacing: .04em; }
-    .theme-dark .illo-mult-rect { fill: #3B82F6; stroke: #3B82F6; }
-    .theme-dark .illo-head-txt  { fill: #C4B5FD; }
-    .theme-dark .illo-head-rect { stroke: rgba(123,114,255,.6); }
+    .theme-dark .illo-mult-rect { fill: #5b4fd6; stroke: #5b4fd6; }
+    .theme-dark .illo-head-txt  { fill: #fff; }
+    .theme-dark .illo-head-rect { fill: #5b4fd6; }
     .theme-dark .illo-prod-rect { fill: #1E1E35; stroke: rgba(123,114,255,.28); }
     .theme-dark .illo-prod-txt  { fill: #F3F0FF; }
     .theme-dark .illo-chip-txt  { fill: #C4B5FD; }
@@ -1402,7 +1405,7 @@
       border: 3px dashed var(--clr-primary);
       background: rgba(80,70,229,.13);
     }
-    .hdr-input::placeholder { font-size: 1.25rem; font-weight: 900; opacity: .72; }
+    .hdr-input::placeholder { font-size: 1em; font-weight: 900; opacity: .72; }
     .hdr-input:focus {
       box-shadow: 0 0 0 4px var(--clr-primary-glow), 0 0 16px rgba(80,70,229,.15);
     }
@@ -1431,6 +1434,85 @@
       background: linear-gradient(135deg, rgba(52,211,153,.3) 0%, rgba(16,185,129,.18) 100%) !important;
       box-shadow: 0 2px 12px rgba(52,211,153,.22) !important;
     }
+
+    /* Raised tiles: same colours, with depth and heavier numbers */
+    .cell-product,
+    .hdr-input { font-weight: 800; line-height: 1; }
+    .cell-product.shown,
+    .theme-dark .cell-product.shown {
+      font-weight: 800;
+      box-shadow: inset 0 -3px 0 rgba(80,70,229,.20), 0 3px 6px rgba(30,27,75,.16);
+    }
+    .cell-product.hidden-clue,
+    .cell-product.was-hidden { box-shadow: inset 0 -3px 0 rgba(59,49,212,.20), 0 2px 4px rgba(30,27,75,.10); }
+    .hdr-input { box-shadow: 0 3px 6px rgba(30,27,75,.14); }
+    th:has(> .hdr-input.correct) { position: relative; }
+    th:has(> .hdr-input.correct)::after {
+      content: '✓';
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #047857;
+      color: #fff;
+      font: 900 11px/18px var(--font-ui);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    /* Multipliers to solve: solid deep indigo, so they can't be mistaken for
+       hidden products. Correct / wrong / revealed keep their own colours. */
+    .hdr-input:not(.correct):not(.wrong):not(.revealed-lose):not(:focus) {
+      background: #3b309e;
+      border: 2px solid transparent;
+      color: #fff;
+    }
+    .theme-dark .hdr-input:not(.correct):not(.wrong):not(.revealed-lose):not(:focus) {
+      background: #5b4fd6;
+      border-color: #a5a0f0;
+      color: #fff;
+    }
+    .hdr-input:not(.correct):not(.wrong):not(.revealed-lose):not(:focus)::placeholder { color: #fff; opacity: 1; }
+
+    /* Divider lines between the multipliers and the board. Each header cell
+       draws its own piece, stretched over the border-spacing gap so the pieces
+       join. Logical properties keep it right in both RTL and LTR. */
+    .board { --divider: #8f86e0; }
+    .theme-dark .board { --divider: #6a5fd0; }
+    .board tr:first-child > * { position: relative; padding-bottom: 7px; }
+    .board tr:not(:first-child) > th { position: relative; padding-inline-end: 7px; }
+    .board tr:first-child > *::before,
+    .board tr:not(:first-child) > th::before {
+      content: '';
+      position: absolute;
+      background: var(--divider);
+      pointer-events: none;
+    }
+    .board tr:first-child > *::before { bottom: 0; height: 3px; inset-inline: -5px; }
+    .board tr:not(:first-child) > th::before { inset-inline-end: 0; width: 3px; top: -8px; bottom: -6px; }
+    /* ...and the vertical line carries on up through the corner cell */
+    .board tr:first-child > :first-child::after {
+      content: '';
+      position: absolute;
+      inset-inline-end: 0;
+      top: -6px;
+      bottom: -5px;
+      width: 3px;
+      background: var(--divider);
+      pointer-events: none;
+    }
+
+    /* Dead-centre numbers in every state (including the ones revealed after a
+       loss). The bottom padding offsets the font's low baseline and the tile's
+       raised bottom edge. */
+    .cell-product { display: flex; align-items: center; justify-content: center; padding: 0 0 4px; }
+    .hdr-input { padding: 0 0 2px; }
+
+    /* Large multiplication sign */
+    .board .cell-corner { font-size: clamp(42px, 12vw, 58px); line-height: 1; font-weight: 800; padding: 0 0 7px; }
+    .board-7 .cell-corner { font-size: clamp(35px, 10vw, 58px); }
 
     /* Keyboard accessory toolbar — a slim bar pinned to the top edge of the
        on-screen keyboard while a header input is focused. Holds Check / Check-all /
@@ -1549,6 +1631,61 @@
       .stat { padding: .36rem .16rem; }
       .stat .lbl { font-size: .58rem; }
       .stat .val { font-size: .9rem; }
+    }
+
+    /* Large, clear game info under and above the board. Labels wrap under their
+       icon on narrow phones. */
+    .stats-bar .stat { padding: .45rem .1rem; justify-content: space-between; }
+    .stats-bar .stat .lbl { font-size: clamp(12px, 4vw, 18px); font-weight: 800; line-height: 1.25; }
+    @media (max-width: 340px) { .stats-bar { gap: 3px; } .stats-bar .stat { padding-inline: 0; } }
+    .stats-bar .stat .val { font-size: clamp(22px, 6vw, 27px); font-weight: 800; }
+    .stats-bar .stat .stat-nums { font-size: 1rem; font-weight: 700; }
+    .range-banner { font-size: clamp(18px, 4.8vw, 22px); }
+    .range-banner > span { font-weight: 700; color: var(--clr-text); }
+
+    /* Main game actions */
+    .board-actions .btn { font-size: clamp(16px, 5vw, 24px); font-weight: 800; min-height: 54px; white-space: nowrap; padding-inline: .4rem; min-width: 0; }
+    .kbd-btn { font-size: 1.15rem; font-weight: 800; min-height: 44px; }
+
+    /* Setup screen and dialogs with the larger type */
+    .diff-card .diff-icon { font-size: 21px; }
+    .diff-card .diff-name { font-size: 18px; font-weight: 800; }
+    .diff-card .diff-hint { font-size: 13px; }
+    .corner-controls button, .theme-toggle { font-size: 14px; }
+    #startBtn { font-size: 1.3rem; font-weight: 800; white-space: nowrap; }
+    #setupScreen div:has(> #startBtn) { flex-wrap: wrap; }
+    #setupScreen div:has(> #startBtn) > * { flex: 1 1 100% !important; }
+    #dailyBtn { font-size: 1.2rem; font-weight: 800; }
+    .modal .btn { font-size: 1.15rem; font-weight: 800; }
+    @media (max-width: 480px) {
+      .modal { padding: 1.5rem 1.1rem; }
+      .modal h2 { font-size: 1.6rem; }
+    }
+
+    /* Board-size buttons and "How to play" */
+    .option-btn[data-type="size"] { font-size: clamp(19px, 6.4vw, 24px); font-weight: 800; min-height: 60px; padding-inline: .2rem; }
+    #setupScreen legend { font-size: 1.15rem; font-weight: 800; color: var(--clr-text); }
+    #setupScreen .btn-how-to-play--inline { font-size: 1.3rem; font-weight: 800; min-height: 56px; justify-content: center; }
+    #rulesModalTitle { font-size: 1.8rem; font-weight: 800; }
+    #tutorialOverlay .tutorial-step, .rules-text, .rules-text p { font-size: 1.1rem; }
+    #tutorialOverlay .tutorial-step p, .rules-text p { color: var(--clr-text); }
+
+    /* Demo board: same multiplier style as the game */
+    .demo-cell-header,
+    .theme-dark .demo-cell-header { background: #3b309e; color: #fff; border: 2px solid transparent; }
+    .theme-dark .demo-cell-header { background: #5b4fd6; border-color: #a5a0f0; }
+    .demo-cell-header.filled,
+    .theme-dark .demo-cell-header.filled { background: #047857; color: #fff; border-color: transparent; }
+
+    .diff-card .diff-hint { white-space: pre-line; }
+
+    /* Keep the whole setup screen, daily challenge included, on one phone screen */
+    @media (max-width: 480px) {
+      #setupScreen { padding-top: .9rem; padding-bottom: .9rem; }
+      #setupScreen fieldset { margin-bottom: .7rem; }
+      #setupScreen .btn-start { padding: .65rem; }
+      #setupScreen .btn-how-to-play--inline { min-height: 46px; padding-block: .3rem; }
+      #dailyBtn { padding-block: .5rem; }
     }
 
     /* D3 – Hidden cell hover feedback */
@@ -1908,11 +2045,11 @@
       <div class="tutorial-step active" id="tstep0">
         <div class="tutorial-svg-wrap">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" aria-hidden="true">
-            <rect x="10" y="10" width="48" height="42" rx="7" fill="#f8faff" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="5,3"/>
-            <text x="34" y="38" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-size="20" font-weight="900" fill="#6366f1">4</text>
+            <rect x="10" y="10" width="48" height="42" rx="7" fill="#3b309e"/>
+            <text x="34" y="38" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-size="20" font-weight="900" fill="#fff">4</text>
             <text x="34" y="8" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-size="9" font-weight="700" fill="#4338ca" data-i18n="svg.multiplier">כופל</text>
-            <rect x="68" y="60" width="48" height="42" rx="7" fill="#f8faff" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="5,3"/>
-            <text x="92" y="88" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-size="20" font-weight="900" fill="#6366f1">3</text>
+            <rect x="68" y="60" width="48" height="42" rx="7" fill="#3b309e"/>
+            <text x="92" y="88" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-size="20" font-weight="900" fill="#fff">3</text>
             <text x="130" y="88" text-anchor="start" font-family="'Segoe UI',Arial,sans-serif" font-size="9" font-weight="700" fill="#4338ca" data-i18n="svg.multiplicand">נכפל</text>
             <rect x="10" y="60" width="48" height="42" rx="7" fill="#f8faff" stroke="#c7d2fe" stroke-width="2"/>
             <text x="34" y="88" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-size="20" font-weight="900" fill="#1e293b">12</text>
@@ -3276,7 +3413,7 @@ function renderDiffHints() {
     const lastTxt = cfg.maxMistakes === Infinity
       ? ui.forBeginners
       : ui.upToMistakes(cfg.maxMistakes);
-    el.textContent = `${revealTxt} · 1–${poolMax} · ${lastTxt}`;
+    el.textContent = `${revealTxt}\n1–${poolMax}\n${lastTxt}`;
   });
 }
 
